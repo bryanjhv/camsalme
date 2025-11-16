@@ -1,0 +1,21 @@
+@import url('simpledotcss');
+
+:root {
+	--accent: violet;
+}
+
+#hdr {
+	padding-bottom: 0;
+}
+
+#hdr nav {
+	padding: 0;
+}
+
+#hdr nav a:last-of-type {
+	pointer-events: none;
+}
+
+h2 {
+	margin-top: 0;
+}

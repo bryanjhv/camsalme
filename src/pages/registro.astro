@@ -1,0 +1,94 @@
+---
+import { actions, isInputError } from 'astro:actions'
+import Layout from '../layouts/Layout.astro'
+
+const getResult = Astro.getActionResult(actions.get)
+const getCode = getResult?.data?.code
+const getDate = getResult?.data?.date
+const vital = getResult?.data?.vital
+console.log(vital)
+
+const saveResult = Astro.getActionResult(actions.save)
+const newId = saveResult?.data?.id
+
+let errorResult = getResult?.error || saveResult?.error
+const error = errorResult
+	? isInputError(errorResult)
+		? errorResult === getResult?.error
+			? 'Validación de búsqueda fallida.'
+			: 'Validación de registro fallida.'
+		: `Desconocido - ${errorResult.message}`
+	: undefined
+---
+
+<Layout title="Registro">
+	<h2>Registro</h2>
+	{error && <p class="notice">ERROR: {error}</p>}
+	{newId && <p class="notice">INFO: Registro #{newId} exitoso.</p>}
+	<form method="post" action={actions.get}>
+		<p>
+			<label for="code">Código <code>*</code></label>
+			<input id="code" name="code" required value={getCode} />
+		</p>
+		<p>
+			<label for="date">Fecha</label>
+			<input type="date" id="date" name="date" value={getDate} />
+		</p>
+		<button id="get">Buscar</button>
+	</form>
+	<form method="post" action={actions.save} style={{ display: getCode ? undefined : 'none' }}>
+		<input type="hidden" name="id" value={vital?.id} />
+		<input type="hidden" name="code" value={getCode} />
+		<p>
+			<label for="weight">Peso <small>(kg)</small></label>
+			<input type="number" id="weight" name="weight" step="any" lang="en" value={vital?.weight?.toFixed(2)} />
+		</p>
+		<p>
+			<label for="height">Talla <small>(m)</small></label>
+			<input type="number" id="height" name="height" step="any" lang="en" value={vital?.height?.toFixed(2)} />
+		</p>
+		<p>
+			<label for="bmi">Índice de Masa Corporal</label>
+			<input id="bmi" disabled />
+		</p>
+		<p>
+			Género: <code>*</code>
+			<label>
+				<input
+					type="radio"
+					id="male"
+					name="gender"
+					required
+					value="1"
+					checked={vital?.gender == null ? true : vital?.gender === 1}
+				/>
+				Masculino
+			</label>
+			<label>
+				<input
+					type="radio"
+					id="female"
+					name="gender"
+					required
+					value="2"
+					checked={vital?.gender == null ? false : vital?.gender === 2}
+				/>
+				Femenino
+			</label>
+		</p>
+		<p>
+			<label for="waist">Perímetro abdominal <small>(cm)</small></label>
+			<input type="number" id="waist" name="waist" step="any" lang="en" value={vital?.waist?.toFixed(2)} />
+		</p>
+		<p>
+			<label for="risk">Riesgo Cardiovascular</label>
+			<input id="risk" disabled />
+		</p>
+		<p>
+			<label for="pressure">Presión Arterial</label>
+			<input type="text" id="pressure" name="pressure" value={vital?.pressure} />
+		</p>
+		<button id="save">Registrar</button>
+	</form>
+	<script src="./_registro.ts"></script>
+</Layout>

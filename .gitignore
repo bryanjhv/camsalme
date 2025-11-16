@@ -1,0 +1,15 @@
+.astro/
+.idea/
+.vscode/*
+.wrangler/
+dist/
+node_modules/
+
+.DS_Store
+.env
+.env.production
+
+!.vscode/extensions.json
+!.vscode/launch.json
+!.vscode/settings.json
+!.vscode/tasks.json
