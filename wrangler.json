@@ -2,7 +2,7 @@
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"name": "camsalme",
 	"pages_build_output_dir": "dist",
-	"compatibility_date": "2025-11-04",
+	"compatibility_date": "2026-06-03",
 	"observability": {
 		"enabled": true
 	},
@@ -12,5 +12,8 @@
 			"database_name": "camsalme",
 			"database_id": "b969ee84-c0a6-4f8a-9281-e9ca0ea4d54b"
 		}
-	]
+	],
+	"secrets": {
+		"required": ["AUTH_USERS"]
+	}
 }

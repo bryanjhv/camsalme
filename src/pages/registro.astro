@@ -1,94 +1,71 @@
 ---
-import { actions, isInputError } from 'astro:actions'
 import Layout from '../layouts/Layout.astro'
-
-const getResult = Astro.getActionResult(actions.get)
-const getCode = getResult?.data?.code
-const getDate = getResult?.data?.date
-const vital = getResult?.data?.vital
-console.log(vital)
-
-const saveResult = Astro.getActionResult(actions.save)
-const newId = saveResult?.data?.id
-
-let errorResult = getResult?.error || saveResult?.error
-const error = errorResult
-	? isInputError(errorResult)
-		? errorResult === getResult?.error
-			? 'Validación de búsqueda fallida.'
-			: 'Validación de registro fallida.'
-		: `Desconocido - ${errorResult.message}`
-	: undefined
+import { Gender } from '../lib/schema'
 ---
 
 <Layout title="Registro">
 	<h2>Registro</h2>
-	{error && <p class="notice">ERROR: {error}</p>}
-	{newId && <p class="notice">INFO: Registro #{newId} exitoso.</p>}
-	<form method="post" action={actions.get}>
+	<form>
 		<p>
 			<label for="code">Código <code>*</code></label>
-			<input id="code" name="code" required value={getCode} />
+			<input id="code" name="code" required />
 		</p>
 		<p>
-			<label for="date">Fecha</label>
-			<input type="date" id="date" name="date" value={getDate} />
+			<label for="date">Fecha <code>*</code></label>
+			<input type="date" id="date" name="date" required />
 		</p>
-		<button id="get">Buscar</button>
+		<button>Buscar</button>
 	</form>
-	<form method="post" action={actions.save} style={{ display: getCode ? undefined : 'none' }}>
-		<input type="hidden" name="id" value={vital?.id} />
-		<input type="hidden" name="code" value={getCode} />
+	<form hidden>
+		<input type="hidden" name="id" />
+		<input type="hidden" name="code" />
+		<input type="hidden" name="date" />
+		<p>
+			Género: <code>*</code>
+			<label>
+				<input type="radio" id="male" name="gender" required value={Gender.MALE} checked />
+				Masculino
+			</label>
+			<label>
+				<input type="radio" id="female" name="gender" required value={Gender.FEMALE} />
+				Femenino
+			</label>
+		</p>
 		<p>
 			<label for="weight">Peso <small>(kg)</small></label>
-			<input type="number" id="weight" name="weight" step="any" lang="en" value={vital?.weight?.toFixed(2)} />
+			<input type="number" id="weight" name="weight" step="any" lang="en" />
 		</p>
 		<p>
 			<label for="height">Talla <small>(m)</small></label>
-			<input type="number" id="height" name="height" step="any" lang="en" value={vital?.height?.toFixed(2)} />
+			<input type="number" id="height" name="height" step="any" lang="en" />
 		</p>
 		<p>
 			<label for="bmi">Índice de Masa Corporal</label>
 			<input id="bmi" disabled />
 		</p>
 		<p>
-			Género: <code>*</code>
-			<label>
-				<input
-					type="radio"
-					id="male"
-					name="gender"
-					required
-					value="1"
-					checked={vital?.gender == null ? true : vital?.gender === 1}
-				/>
-				Masculino
-			</label>
-			<label>
-				<input
-					type="radio"
-					id="female"
-					name="gender"
-					required
-					value="2"
-					checked={vital?.gender == null ? false : vital?.gender === 2}
-				/>
-				Femenino
-			</label>
-		</p>
-		<p>
 			<label for="waist">Perímetro abdominal <small>(cm)</small></label>
-			<input type="number" id="waist" name="waist" step="any" lang="en" value={vital?.waist?.toFixed(2)} />
+			<input type="number" id="waist" name="waist" step="any" lang="en" />
 		</p>
 		<p>
-			<label for="risk">Riesgo Cardiovascular</label>
-			<input id="risk" disabled />
+			<label for="cvd">Riesgo Cardiovascular</label>
+			<input id="cvd" disabled />
 		</p>
 		<p>
-			<label for="pressure">Presión Arterial</label>
-			<input type="text" id="pressure" name="pressure" value={vital?.pressure} />
+			<label for="systolic">Presión Sistólica <small>(mmHg)</small></label>
+			<input type="number" id="systolic" name="systolic" />
 		</p>
-		<button id="save">Registrar</button>
+		<p>
+			<label for="diastolic">Presión Diastólica <small>(mmHg)</small></label>
+			<input type="number" id="diastolic" name="diastolic" />
+		</p>
+		<button>Registrar</button>
 	</form>
+	<dialog>
+		<p></p>
+		<form method="dialog">
+			<button>OK</button>
+		</form>
+	</dialog>
 	<script src="./_registro.ts"></script>
 </Layout>

@@ -1,8 +1,8 @@
-function bmi(weight: number, height: number) {
+export function bmi(weight: number, height: number) {
 	return +(weight / (height ** 2)).toFixed(2)
 }
 
-function bmiCategory(bmi: number) {
+export function bmiCategory(bmi: number) {
 	if (bmi < 18.5)
 		return 'Bajo peso'
 	else if (bmi < 25)
@@ -17,7 +17,7 @@ function bmiCategory(bmi: number) {
 		return 'Obesidad 3 Mórbida'
 }
 
-function waistRisk(waist: number, male: boolean) {
+export function cvdRisk(waist: number, male: boolean) {
 	const [low, high] = male ? [94, 102] : [80, 88]
 	if (waist < low)
 		return 'Bajo'
@@ -26,5 +26,3 @@ function waistRisk(waist: number, male: boolean) {
 	else
 		return 'Alto'
 }
-
-export { bmi, bmiCategory, waistRisk }
