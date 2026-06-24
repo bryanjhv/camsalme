@@ -23,10 +23,19 @@
 	"devDependencies": {
 		"@antfu/eslint-config": "9.1.0",
 		"eslint": "10.5.0",
-		"eslint-plugin-astro": "2.0.0",
+		"eslint-plugin-astro": "1.7.0",
 		"eslint-plugin-format": "2.0.1",
 		"prettier-plugin-astro": "0.14.1",
 		"typescript": "6.0.3",
 		"wrangler": "4.104.0"
+	},
+	"allowScripts": {
+		"esbuild@0.27.0": true,
+		"esbuild@0.27.7": true,
+		"esbuild@0.25.12": true,
+		"esbuild@0.28.1": true,
+		"workerd@1.20260114.0": true,
+		"workerd@1.20260623.1": true,
+		"sharp@0.34.5": true
 	}
 }

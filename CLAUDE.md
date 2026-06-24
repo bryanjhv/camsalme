@@ -5,17 +5,17 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ```sh
-bun start              # dev server (astro dev)
-bun run build          # type-check + build (astro check && astro build)
-bun run lint           # eslint
-bun run lint:fix       # eslint --fix
-bun run preview        # build + local wrangler pages dev
-bun run deploy         # build + wrangler pages deploy
+npm start              # dev server (astro dev)
+npm run build          # type-check + build (astro check && astro build)
+npm run lint           # eslint
+npm run lint:fix       # eslint --fix
+npm run preview        # build + local wrangler pages dev
+npm run deploy         # build + wrangler pages deploy
 
 # DB (Cloudflare D1 via wrangler)
-bun run db:migrate     # apply pending migrations to remote D1
-bun run db:create      # scaffold new migration file
-bun run cf-typegen     # regenerate worker-configuration.d.ts from wrangler bindings
+npm run db:migrate     # apply pending migrations to remote D1
+npm run db:create      # scaffold new migration file
+npm run cf-typegen     # regenerate worker-configuration.d.ts from wrangler bindings
 ```
 
 No test suite exists.
@@ -50,4 +50,4 @@ No test suite exists.
 - All optional vital fields nullable in DB and in Zod schemas — only `code` and `gender` are required at save.
 - Upsert logic: if `id` present in form → `UPDATE`, else `INSERT`. Both return `RETURNING id`.
 - D1 errors detected by `message.startsWith('D1_ERROR: ')` in the `raise()` helper.
-- `worker-configuration.d.ts` is auto-generated — never edit manually, run `bun run cf-typegen`.
+- `worker-configuration.d.ts` is auto-generated — never edit manually, run `npm run cf-typegen`.
