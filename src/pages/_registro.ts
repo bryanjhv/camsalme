@@ -1,13 +1,14 @@
 import type { ActionError } from 'astro:actions'
 import { actions, isInputError } from 'astro:actions'
 import { bmi, bmiCategory, cvdRisk } from '../lib/calc'
+import { $onInput, $onSubmit, $qs, $qsa } from '../lib/dom'
 import { Gender } from '../lib/schema'
 
-const $alertDialog = document.querySelector('dialog')
-const $alertBody = $alertDialog!.querySelector('p')
+const $alertDialog = $qs('dialog')
+const $alertBody = $qs('p', $alertDialog!)
 
-const [$getForm, $saveForm] = document.querySelectorAll('form')
-const [$codeInput, $dateInput] = $getForm!.querySelectorAll('input')
+const [$getForm, $saveForm] = $qsa('form')
+const [$codeInput, $dateInput] = $qsa('input', $getForm!)
 const [
 	$idHidden,
 	$codeHidden,
@@ -21,7 +22,7 @@ const [
 	$cvdOutput,
 	$systolicInput,
 	$diastolicInput,
-] = $saveForm!.querySelectorAll('input')
+] = $qsa('input', $saveForm!)
 
 function setAlert(body?: string) {
 	$alertBody!.textContent = body ?? ''
@@ -52,8 +53,8 @@ function updateBMI() {
 	const index = bmi(weight, height)
 	$bmiOutput!.value = `${index.toFixed(1)} - ${bmiCategory(index)}`
 }
-$weightInput!.addEventListener('input', updateBMI)
-$heightInput!.addEventListener('input', updateBMI)
+$onInput($weightInput!, updateBMI)
+$onInput($heightInput!, updateBMI)
 
 function updateCVD() {
 	$cvdOutput!.value = ''
@@ -63,19 +64,18 @@ function updateCVD() {
 	const risk = cvdRisk(waist, $maleRadio!.checked)
 	$cvdOutput!.value = `Riesgo ${risk}`
 }
-$waistInput!.addEventListener('input', updateCVD)
-$maleRadio!.addEventListener('input', updateCVD)
-$femaleRadio!.addEventListener('input', updateCVD)
+$onInput($waistInput!, updateCVD)
+$onInput($maleRadio!, updateCVD)
+$onInput($femaleRadio!, updateCVD)
 
-// eslint-disable-next-line ts/no-misused-promises
-$getForm!.addEventListener('submit', async (e) => {
+$onSubmit($getForm!, async (e) => {
 	e.preventDefault()
 	setAlert()
 	$saveForm!.hidden = true
 	$saveForm!.reset()
 	const { data, error } = await actions.get(new FormData($getForm))
 	if (error)
-		return showError(error, 'Falló la búsqueda del regsitro')
+		return showError(error, 'Falló la búsqueda del registro')
 	$saveForm!.hidden = false
 	if (!data) {
 		$codeHidden!.value = $codeInput!.value
@@ -96,8 +96,7 @@ $getForm!.addEventListener('submit', async (e) => {
 	updateCVD()
 })
 
-// eslint-disable-next-line ts/no-misused-promises
-$saveForm!.addEventListener('submit', async (e) => {
+$onSubmit($saveForm!, async (e) => {
 	e.preventDefault()
 	setAlert()
 	const { data, error } = await actions.save(new FormData($saveForm))
