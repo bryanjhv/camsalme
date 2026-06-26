@@ -50,4 +50,10 @@ export const server = {
 			return DB.prepare(query).bind(...values).raw<ListVitalValues>()
 		},
 	}),
+	dates: defineAction({
+		async handler(_, { locals: { username, runtime: { env: { DB } } } }) {
+			const query = `SELECT DISTINCT date FROM vitals WHERE username = ? ORDER BY date DESC`
+			return DB.prepare(query).bind(username).all<Pick<VitalRow, 'date'>>().then(r => r.results.map(r => r.date))
+		},
+	}),
 }

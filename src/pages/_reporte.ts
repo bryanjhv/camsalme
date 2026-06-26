@@ -4,7 +4,7 @@ import { $onSubmit, $qs } from '../lib/dom'
 import { getReportData } from '../lib/report'
 
 const $getForm = $qs('form')!
-const $dateInput = $qs('input', $getForm)!
+const $dateInput = $qs('select', $getForm)!
 const $reportDiv = $qs('div')!
 const $getLink = $qs('a', $reportDiv)!
 const $tableHead = $qs('thead', $reportDiv)!
@@ -16,13 +16,14 @@ function showError(error: ActionError, message: string) {
 	alert(`ERROR: ${message}.`)
 }
 
-function setDate() {
-	if ($dateInput.value)
-		return
-	const d = new Date()
-	$dateInput.value = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(n => `${n}`.padStart(2, '0')).join('-')
+async function loadDates() {
+	const { data, error } = await actions.dates()
+	if (error)
+		return showError(error, 'Falló la carga de fechas')
+	for (const d of data)
+		$dateInput.innerHTML += `<option value="${d}">${d}</option>`
 }
-setDate()
+void loadDates()
 
 $onSubmit($getForm, async (e) => {
 	e.preventDefault()
