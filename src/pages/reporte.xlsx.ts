@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ request, callAction }) => {
 	const buffer = await book.xlsx.writeBuffer()
 	return new Response(buffer, {
 		headers: {
-			'Content-Disposition': `attachment; filename="reporte-${date}.xlsx"`,
+			'Content-Disposition': `attachment; filename="reporte-${date.replaceAll('-', '')}.xlsx"`,
 			'Content-Type': 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
 		},
 	})
