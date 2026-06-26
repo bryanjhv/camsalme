@@ -1,11 +1,10 @@
+/* eslint-disable no-alert */
+
 import type { ActionError } from 'astro:actions'
 import { actions, isInputError } from 'astro:actions'
 import { bmi, bmiCategory, cvdRisk } from '../lib/calc'
-import { $onInput, $onSubmit, $qs, $qsa } from '../lib/dom'
+import { $onInput, $onSubmit, $qsa } from '../lib/dom'
 import { Gender } from '../lib/schema'
-
-const $alertDialog = $qs('dialog')
-const $alertBody = $qs('p', $alertDialog!)
 
 const [$getForm, $saveForm] = $qsa('form')
 const [$codeInput, $dateInput] = $qsa('input', $getForm!)
@@ -24,16 +23,9 @@ const [
 	$diastolicInput,
 ] = $qsa('input', $saveForm!)
 
-function setAlert(body?: string) {
-	$alertBody!.textContent = body ?? ''
-	if (!body)
-		$alertDialog!.close()
-}
-
 function showError(error: ActionError, message: string) {
 	message = isInputError(error) ? message : `Desconocido (${error.message})`
-	setAlert(`ERROR: ${message}.`)
-	$alertDialog!.showModal()
+	alert(`ERROR: ${message}.`)
 }
 
 function setDate() {
@@ -70,7 +62,6 @@ $onInput($femaleRadio!, updateCVD)
 
 $onSubmit($getForm!, async (e) => {
 	e.preventDefault()
-	setAlert()
 	$saveForm!.hidden = true
 	$saveForm!.reset()
 	const { data, error } = await actions.get(new FormData($getForm))
@@ -98,14 +89,12 @@ $onSubmit($getForm!, async (e) => {
 
 $onSubmit($saveForm!, async (e) => {
 	e.preventDefault()
-	setAlert()
 	const { data, error } = await actions.save(new FormData($saveForm))
 	if (error)
 		return showError(error, 'Falló el registro de los datos')
 	$saveForm!.hidden = true
 	$saveForm!.reset()
-	setAlert(`INFO: Registro #${data!.id} exitoso.`)
-	$alertDialog!.showModal()
+	alert(`INFO: Registro #${data!.id} exitoso.`)
 	$getForm!.reset()
 	setDate()
 })

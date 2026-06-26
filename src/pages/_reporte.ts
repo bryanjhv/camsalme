@@ -4,8 +4,8 @@ import { $onSubmit, $qs } from '../lib/dom'
 import { getReportData } from '../lib/report'
 
 const $getForm = $qs('form')!
-const $reportDiv = $qs('div')!
 const $dateInput = $qs('input', $getForm)!
+const $reportDiv = $qs('div')!
 const $getLink = $qs('a', $reportDiv)!
 const $tableHead = $qs('thead', $reportDiv)!
 const $tableBody = $qs('tbody', $reportDiv)!
