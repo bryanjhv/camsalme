@@ -37,7 +37,7 @@ function reportColValue(v: Partial<ListVitalRow>) {
 		`${v.id!}`,
 		v.code!,
 		`${v.weight ?? ''}`,
-		v.height?.toFixed(2) ?? '',
+		v.height?.toFixed(1) ?? '',
 		`${bmiVal?.toFixed(2) ?? ''}`,
 		bmiVal ? bmiCategory(bmiVal) : '',
 		v.gender === Gender.MALE ? 'Masculino' : 'Femenino',

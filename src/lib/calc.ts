@@ -1,5 +1,5 @@
 export function bmi(weight: number, height: number) {
-	return +(weight / (height ** 2)).toFixed(2)
+	return +(weight / ((height / 100) ** 2)).toFixed(2)
 }
 
 export function bmiCategory(bmi: number) {
