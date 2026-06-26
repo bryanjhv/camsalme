@@ -8,7 +8,7 @@ export const Gender = {
 export const GenderEnumSchema = z.nativeEnum(Gender)
 export type GenderEnum = z.infer<typeof GenderEnumSchema>
 
-export const VitalCodeSchema = z.string().regex(/^\d{10}$/)
+export const VitalCodeSchema = z.string().regex(/^\d{1,20}$/)
 export type VitalCode = z.infer<typeof VitalCodeSchema>
 
 const DateInputSchema = z.object({

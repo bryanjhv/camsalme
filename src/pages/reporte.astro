@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro'
+---
+
+<Layout title="Reporte">
+	<h2>Reporte</h2>
+	<form>
+		<p>
+			<label for="date">Fecha <code>*</code></label>
+			<input type="date" id="date" name="date" required />
+		</p>
+		<button>Buscar</button>
+	</form>
+	<br />
+	<div hidden>
+		<p>
+			<a class="button" href="#">Descargar Reporte</a>
+		</p>
+		<figure>
+			<table>
+				<thead></thead>
+				<tbody></tbody>
+			</table>
+		</figure>
+	</div>
+	<script src="./_reporte.ts"></script>
+</Layout>

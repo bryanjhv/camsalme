@@ -1,5 +1,7 @@
+import type { ListVitalValues } from '../lib/report'
 import type { VitalRow } from '../lib/schema'
 import { defineAction } from 'astro:actions'
+import { listVitalCols } from '../lib/report'
 import { GetVitalInputSchema, ListVitalInputSchema, SaveVitalInputSchema } from '../lib/schema'
 
 export const server = {
@@ -43,9 +45,9 @@ export const server = {
 			{ date },
 			{ locals: { username, runtime: { env: { DB } } } },
 		) {
-			const query = 'SELECT * FROM vitals WHERE date = ? AND username = ?'
+			const query = `SELECT ${listVitalCols.join(', ')} FROM vitals WHERE date = ? AND username = ?`
 			const values: unknown[] = [date, username]
-			return DB.prepare(query).bind(...values).all<VitalRow>().then(r => r.results)
+			return DB.prepare(query).bind(...values).raw<ListVitalValues>()
 		},
 	}),
 }
