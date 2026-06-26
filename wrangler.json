@@ -12,8 +12,5 @@
 			"database_name": "camsalme",
 			"database_id": "b969ee84-c0a6-4f8a-9281-e9ca0ea4d54b"
 		}
-	],
-	"secrets": {
-		"required": ["AUTH_USERS"]
-	}
+	]
 }
