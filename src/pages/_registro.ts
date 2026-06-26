@@ -43,7 +43,7 @@ function updateBMI() {
 	if (!(weight > 0 && height > 0))
 		return
 	const index = bmi(weight, height)
-	$bmiOutput!.value = `${index.toFixed(1)} - ${bmiCategory(index)}`
+	$bmiOutput!.value = `${index.toFixed(2)} - ${bmiCategory(index)}`
 }
 $onInput($weightInput!, updateBMI)
 $onInput($heightInput!, updateBMI)
@@ -51,9 +51,11 @@ $onInput($heightInput!, updateBMI)
 function updateCVD() {
 	$cvdOutput!.value = ''
 	const waist = $waistInput!.valueAsNumber
-	if (!(waist > 0))
+	const male = $maleRadio!.checked
+	const female = $femaleRadio!.checked
+	if (!(waist > 0 && (male || female)))
 		return
-	const risk = cvdRisk(waist, $maleRadio!.checked)
+	const risk = cvdRisk(waist, male)
 	$cvdOutput!.value = `Riesgo ${risk}`
 }
 $onInput($waistInput!, updateCVD)

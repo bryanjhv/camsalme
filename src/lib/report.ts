@@ -33,16 +33,17 @@ export const reportColNames = [
 
 function reportColValue(v: Partial<ListVitalRow>) {
 	const bmiVal = v.weight && v.height ? bmi(v.weight, v.height) : undefined
+	const isMale = v.gender === Gender.MALE
 	return [
 		`${v.id!}`,
 		v.code!,
-		`${v.weight ?? ''}`,
+		v.weight?.toFixed(1) ?? '',
 		v.height?.toFixed(1) ?? '',
 		`${bmiVal?.toFixed(2) ?? ''}`,
 		bmiVal ? bmiCategory(bmiVal) : '',
-		v.gender === Gender.MALE ? 'Masculino' : 'Femenino',
+		isMale ? 'Masculino' : 'Femenino',
 		`${v.waist ?? ''}`,
-		v.waist ? cvdRisk(v.waist, v.gender === Gender.MALE) : '',
+		v.waist ? cvdRisk(v.waist, isMale) : '',
 		v.systolic && v.diastolic ? `${v.systolic}/${v.diastolic}` : '',
 	] satisfies string[]
 }
